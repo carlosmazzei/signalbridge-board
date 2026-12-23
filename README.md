@@ -401,11 +401,41 @@ Suggestions from the Revision 1 review. None are implemented yet, and each needs
 - [ ] **Medium**: Add fiducials for assembly; the board has none
 - [ ] **Medium**: Record the F1 part number and its voltage and current ratings in the schematic
 - [ ] **Low**: Consider M3 mounting holes in place of M2
-- [ ] **Low**: Add a reset button on the Pico RUN pin, and test points for SPI, I2C, and UART
+- [ ] **Low**: Add a reset button on the Pico RUN pin
 - [ ] **Low**: Rename the J1 "9V" label to "VIN", since it carries the input voltage
 - [ ] **Low**: Use one part number for the 2×8 headers in the schematic and BOM
 - [ ] **Low**: Apply JLCPCB rotation offsets when generating the CPL
 - [ ] Update the revision on the silkscreen, schematic, and PCB title block
+
+#### Test Points
+
+Revision 1 has six: TP1 (GND), TP2 (VDDA), TP3 (LED), TP4 (3.3V), TP5 (PWM signal), and TP6 (protected input). Suggested additions:
+
+| Priority | Signal | Pick up at | Purpose |
+| -------- | ------ | ---------- | ------- |
+| High | DC input | J2 pin 1 | With TP6, isolates faults in the fuse and Q3 |
+| High | Input after the fuse | F1 pin 2 | Tells an open fuse from a Q3 fault |
+| High | GND (2 or more) | Near the power supply and near U5/U6 | Short ground return for the probe; TP1 is the only one today |
+| High | ADC0 | U2 pin 1 | Checks the analog multiplexer output against the ADC reading |
+| High | PWM gate | Q1 pin 1 | Checks the gate drive level and edges |
+| High | PWM output | J1 pin 2 | Checks switching and inductive spikes at the load |
+| Medium | SCLK, MOSI, MISO | U6 pins 7 and 6, J4 pin 1 | Bus debugging with cables connected |
+| Medium | CS1 | U6 pin 8 | TM1639 select, not available on any connector |
+| Medium | SPI_MUX_CS | U5 pin 6 | Chip select decoder enable |
+| Medium | ROW_INPUT | U8 pin 3 | Matrix reading at the Pico input |
+| Medium | CS_COL, CS_ROW | U7 pin 6, U8 pin 6 | Matrix scan timing |
+| Medium | Pico 3V3, VSYS | J4 pins 16 and 19 | Checks the Pico supply separately from the board 3.3V |
+| Medium | RUN | J4 pin 10 | Lets a test fixture reset the Pico |
+| Low | SDA, SCL, TX, RX | J30, J31 | Already reachable on the connector pins; useful for a test fixture |
+| Low | Regulator EN | U1 pin 5 | Lets a test fixture turn the 3.3V supply off by pulling it to GND |
+
+Layout guidelines:
+
+- Keep all test points on the back, as today, so one fixture reaches them with the Pico installed
+- Use pads of at least 1.0mm (1.5mm to 2.0mm for power), at least 2.54mm apart, labelled with the signal name
+- Place a GND point next to the power, SPI, and PWM groups
+- Place pads directly on the trace, without stubs, on SCLK, MOSI, and ADC0
+- Do not add pads to the regulator SW and FB nodes: the extra copper increases noise. Measure ripple at the output capacitors instead
 
 ### Version 2.0 Features (Planned)
 
