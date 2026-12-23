@@ -281,7 +281,7 @@ The selected output goes low while SPI_MUX_CS is high. All outputs are high whil
 
 ## Known Limitations
 
-These apply to Revision 1:
+These apply to Revision 1. Proposed fixes are in [Next Revision Review Items](#next-revision-review-items).
 
 - **TM1639 supply**: It runs from 3.3V, below the 4.5V to 5.5V its datasheet characterizes. Operation is not guaranteed by the manufacturer, and high forward voltage LEDs (blue, white) may be dim.
 - **PWM output at startup**: The load is on whenever GPIO28 is not driven, including during boot or with the Pico unpowered.
@@ -366,6 +366,46 @@ Please use GitHub Issues to report:
 - **Component Manufacturers** for detailed datasheets and application notes
 
 ## Roadmap
+
+### Next Revision Review Items
+
+Suggestions from the Revision 1 review. None are implemented yet, and each needs design validation. Items marked *High* address the [Known Limitations](#known-limitations).
+
+#### Power
+
+- [ ] **High**: Power the Pico from the DC input by feeding VSYS through a Schottky diode, so USB becomes optional
+- [ ] **High**: Add surge margin at the input. Either limit the input to 12V and use a lower-voltage TVS (an SMBJ12A clamps at about 20V, right at the regulator's limit), or choose a regulator rated above the present TVS clamp of about 29V
+- [ ] **Medium**: Connect the remaining Pico GND pins (3, 8, 18, 23, 28, 38). Only pins 13 and 33 are connected today
+- [ ] **Medium**: Protect VDDA against short circuits. A short at an analog connector dissipates about 0.23W in R6, which is rated 0.1W
+
+#### LED Controller
+
+- [ ] **High**: Supply the TM1639 from a new 5V rail, and buffer DIO, CLK, and STB with 5V logic that accepts 3.3V inputs (such as 74AHCT). The same rail could feed the Pico VSYS diode
+
+#### PWM Output
+
+- [ ] **High**: Keep the load off by default, during boot and with the Pico unpowered
+- [ ] **High**: Move the output behind the fuse and reverse-polarity protection, sizing both for the load current
+- [ ] **High**: Add a flyback diode for inductive loads
+- [ ] **Medium**: Use a connector rated for the intended load. The JST ZH allows 1A, but the schematic note says 5A
+- [ ] **Medium**: Clamp the Q1 gate voltage. It follows the DC input, up to 18V against a ±20V maximum
+
+#### Inputs and Interfaces
+
+- [ ] **Medium**: Add ESD protection to the external connectors
+- [ ] **Medium**: Add series resistors and overvoltage clamping to the analog inputs
+- [ ] **Low**: Add series resistors to SCLK and MOSI to reduce ringing on long cables
+
+#### Mechanical, Test, and Manufacturing
+
+- [ ] **Medium**: Add fiducials for assembly; the board has none
+- [ ] **Medium**: Record the F1 part number and its voltage and current ratings in the schematic
+- [ ] **Low**: Consider M3 mounting holes in place of M2
+- [ ] **Low**: Add a reset button on the Pico RUN pin, and test points for SPI, I2C, and UART
+- [ ] **Low**: Rename the J1 "9V" label to "VIN", since it carries the input voltage
+- [ ] **Low**: Use one part number for the 2×8 headers in the schematic and BOM
+- [ ] **Low**: Apply JLCPCB rotation offsets when generating the CPL
+- [ ] Update the revision on the silkscreen, schematic, and PCB title block
 
 ### Version 2.0 Features (Planned)
 
