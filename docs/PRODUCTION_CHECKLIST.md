@@ -2,6 +2,26 @@
 
 This checklist is intended to help ensure that your Raspberry Pi Pico breakout board design is ready for production, whether you are assembling it yourself (DIY) or sending it to a contract manufacturer (PCBA). It covers key areas such as design verification, bill of materials (BOM) accuracy, assembly considerations, and test point inclusion.
 
+## Signalbridge Revision 1 Status
+
+Results of the December 2026 review. The rest of this document is the generic checklist.
+
+### Verified
+
+- [x] DRC: no unconnected items, no rule violations, no schematic parity issues
+- [x] Copper, mask, drill, and outline gerbers match the PCB file
+- [x] Every BOM line has an LCSC part number, and the BOM and CPL list the same parts
+- [x] Connector labels on the back silkscreen match the netlist
+
+### Before ordering
+
+- [ ] Check every part rotation in the JLCPCB preview. The CPL has raw KiCad angles, without JLCPCB offsets
+- [ ] Confirm the voltage and current rating of F1 (`C22379947`): at least 18V, preferably 24V
+- [ ] Confirm stock for every part, including Q3 (`C16072`)
+- [ ] Confirm the 2×8 header part number: the schematic has `C68234` and the BOM has `C779499`
+
+See [Known Limitations](../README.md#known-limitations) for design constraints.
+
 ## Additional PCBA (Assembly) Checklist
 
 Use this section if the board will be assembled by a factory (turnkey or consigned).

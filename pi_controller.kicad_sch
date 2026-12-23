@@ -33174,6 +33174,16 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC PN" "C16072"
+			(at 66.04 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
 		(property "Description_1" "P-Channel 30 V 12A (Ta) 3.1W (Ta) Surface Mount 8-SOIC"
 			(at 66.04 72.39 0)
 			(effects

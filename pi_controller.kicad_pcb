@@ -50543,6 +50543,19 @@
 				)
 			)
 		)
+		(property "LCSC PN" "C16072"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f227867e-b337-4472-8126-a45ff1bbe903")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Description_1" "P-Channel 30 V 12A (Ta) 3.1W (Ta) Surface Mount 8-SOIC"
 			(at 0 0 0)
 			(unlocked yes)
@@ -65753,7 +65766,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "S1"
+	(gr_text "S5"
 		(at 167.1574 89.2048 0)
 		(layer "B.SilkS")
 		(uuid "03bab61c-8647-40fa-9d01-f3d450139f31")
@@ -66789,7 +66802,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "S1"
+	(gr_text "S4"
 		(at 167.1574 96.774 0)
 		(layer "B.SilkS")
 		(uuid "63a8b202-75c0-45d6-8ed9-e274b866d2a5")
@@ -66898,7 +66911,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "S1"
+	(gr_text "S6"
 		(at 167.1574 81.5848 0)
 		(layer "B.SilkS")
 		(uuid "6c54ee43-5df0-4ffc-adbc-a6122da642f1")
@@ -67282,7 +67295,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "S1"
+	(gr_text "S8"
 		(at 167.1574 66.3956 0)
 		(layer "B.SilkS")
 		(uuid "98b6c796-8372-4bd5-8b9c-9a4984a4530c")
@@ -67354,7 +67367,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "S1"
+	(gr_text "S2"
 		(at 167.1574 111.9632 0)
 		(layer "B.SilkS")
 		(uuid "a4289b5f-2f45-47ea-b58b-597b3d75b98a")
@@ -67690,7 +67703,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "S1"
+	(gr_text "S7"
 		(at 167.1574 74.0664 0)
 		(layer "B.SilkS")
 		(uuid "c0574fed-e678-41ee-b9a5-03e4a1b74543")
@@ -67798,7 +67811,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "S1"
+	(gr_text "S3"
 		(at 167.1574 104.3432 0)
 		(layer "B.SilkS")
 		(uuid "cc0027ff-2a48-48b1-98f3-26534cca3340")
@@ -67850,6 +67863,30 @@
 		(at 166.4462 126.078343 0)
 		(layer "B.SilkS")
 		(uuid "ce7dc957-cb3a-416c-b927-a1f5cee32f3e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left bottom mirror)
+		)
+	)
+	(gr_text "G1"
+		(at 187.7314 61.96 0)
+		(layer "B.SilkS")
+		(uuid "4699f185-3ea6-454b-8a8a-80a73b62d0c6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left bottom mirror)
+		)
+	)
+	(gr_text "G2"
+		(at 185.1914 61.96 0)
+		(layer "B.SilkS")
+		(uuid "5f9b9bcb-ffd7-4b1b-876d-2bb4d6c62644")
 		(effects
 			(font
 				(size 1 1)
